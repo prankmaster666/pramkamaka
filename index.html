@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Veksin Kiva Testi</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 50px;
+            background-color: #f5f5f5;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 10px;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        .warning {
+            color: red;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>Dog Pictures Tab Spawner</h1>
+    <div class="warning">
+        WARNING: This will open many browser tabs rapidly and may crash your browser.
+        Use at your own risk!
+    </div>
+    <button id="startButton">Start Opening Tabs</button>
+    <button id="stopButton">Stop Opening Tabs</button>
+    
+    <script>
+        let isRunning = false;
+        let tabInterval;
+        let dogInterval;
+        
+        const startButton = document.getElementById('startButton');
+        const stopButton = document.getElementById('stopButton');
+        
+        startButton.addEventListener('click', function() {
+            if (!isRunning) {
+                isRunning = true;
+                startButton.disabled = true;
+                stopButton.disabled = false;
+                
+                // Open 100 tabs in 1 second
+                for (let i = 0; i < 100; i++) {
+                    setTimeout(() => {
+                        window.open('about:blank', '_blank');
+                    }, i * 10); // 10ms delay between each tab
+                }
+                
+                // Start opening dog pictures after 5 seconds
+                setTimeout(() => {
+                    dogInterval = setInterval(() => {
+                        if (isRunning) {
+                            // Using random dog pictures from various APIs
+                            const dogUrls = [
+                                'https://picsum.photos/seed/dog' + Math.random() + '/800/600.jpg',
+                                'https://place.dog/800/600',
+                                'https://dog.ceo/api/img/' + getBreed() + '/' + Math.floor(Math.random() * 10) + '.jpg'
+                            ];
+                            
+                            const randomUrl = dogUrls[Math.floor(Math.random() * dogUrls.length)];
+                            window.open(randomUrl, '_blank');
+                        }
+                    }, 100); // Open a new tab every 100ms
+                }, 5000);
+            }
+        });
+        
+        stopButton.addEventListener('click', function() {
+            isRunning = false;
+            startButton.disabled = false;
+            stopButton.disabled = true;
+            clearInterval(dogInterval);
+        });
+        
+        function getBreed() {
+            const breeds = [
+                'hound', 'labrador', 'pug', 'corgi', 'bulldog', 'husky', 
+                'beagle', 'poodle', 'boxer', 'dachshund', 'shiba'
+            ];
+            return breeds[Math.floor(Math.random() * breeds.length)];
+        }
+    </script>
+</body>
+</html>
